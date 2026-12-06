@@ -62,7 +62,13 @@ namespace FileLauncher
         public static string About { get { return En ? "About" : "关于"; } }
 
         public static string AboutTitle { get { return En ? "About" : "关于"; } }
-        public static string Version { get { return En ? "Version 1.0" : "版本 1.0"; } }
+        public static string Version { get { return En ? "Version V1.0.1" : "版本 V1.0.1"; } }
+        public static string GitHubLabel { get { return En ? "GitHub:" : "GitHub："; } }
+        public static string LicenseText
+        {
+            get { return En ? "This software is licensed under GPL 3.0" : "本软件使用 GPL 3.0 许可"; }
+        }
+        public const string GitHubUrl = "https://github.com/EthanEvan/FileLuncher";
         public static string AboutDesc
         {
             get
@@ -696,7 +702,7 @@ namespace FileLauncher
     {
         public AboutForm()
         {
-            ClientSize = new Size(380, 186);
+            ClientSize = new Size(440, 286);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
@@ -708,21 +714,37 @@ namespace FileLauncher
             nameLabel.Text = Config.DefaultTitle;
             nameLabel.Font = new Font("Microsoft YaHei UI", 14F, FontStyle.Bold);
             nameLabel.AutoSize = true;
-            nameLabel.Location = new Point(16, 18);
+            nameLabel.Location = new Point(16, 16);
 
             Label versionLabel = new Label();
             versionLabel.Text = L.Version;
             versionLabel.AutoSize = true;
-            versionLabel.Location = new Point(18, 54);
+            versionLabel.Location = new Point(18, 52);
 
             Label descLabel = new Label();
             descLabel.Text = L.AboutDesc;
-            descLabel.Location = new Point(18, 82);
-            descLabel.Size = new Size(344, 56);
+            descLabel.Location = new Point(18, 80);
+            descLabel.Size = new Size(404, 60);
+
+            Label githubLabel = new Label();
+            githubLabel.Text = L.GitHubLabel;
+            githubLabel.AutoSize = true;
+            githubLabel.Location = new Point(18, 148);
+
+            LinkLabel githubLink = new LinkLabel();
+            githubLink.Text = L.GitHubUrl;
+            githubLink.AutoSize = true;
+            githubLink.Location = new Point(18, 172);
+            githubLink.LinkClicked += OnGitHubClick;
+
+            Label licenseLabel = new Label();
+            licenseLabel.Text = L.LicenseText;
+            licenseLabel.AutoSize = true;
+            licenseLabel.Location = new Point(18, 202);
 
             Button okButton = new Button();
             okButton.Text = L.Ok;
-            okButton.Location = new Point(146, 146);
+            okButton.Location = new Point(176, 232);
             okButton.Size = new Size(88, 28);
             okButton.DialogResult = DialogResult.OK;
 
@@ -732,9 +754,26 @@ namespace FileLauncher
             Controls.Add(nameLabel);
             Controls.Add(versionLabel);
             Controls.Add(descLabel);
+            Controls.Add(githubLabel);
+            Controls.Add(githubLink);
+            Controls.Add(licenseLabel);
             Controls.Add(okButton);
 
             Text = L.AboutTitle;
+        }
+
+        private static void OnGitHubClick(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            try
+            {
+                ProcessStartInfo psi = new ProcessStartInfo(L.GitHubUrl);
+                psi.UseShellExecute = true;
+                Process.Start(psi);
+            }
+            catch
+            {
+                // 打不开浏览器时忽略
+            }
         }
     }
 }
